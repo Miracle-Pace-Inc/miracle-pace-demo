@@ -1,0 +1,71 @@
+**Last Updated:** October 2026
+
+## 1. ABOUT MIRACLE PACE INC.
+
+Miracle Pace Inc. (“Company”, “we”, “us”, or “our”) is a corporation incorporated under the federal laws of Canada (Corporation Number: 1554882-9) with its registered place of business in Ontario, Canada.
+
+**Nature of Services:** Miracle Pace Inc. provides software, web interfaces, APIs, and payment facilitation services (collectively, the “Services”) that allow end-users and business clients (“Users”, “you”) to initiate foreign exchange transactions and payment transfers.
+
+**Third-Party Processing Partner:** Miracle Pace Inc. acts strictly as a technology provider and payment facilitator. All underlying payment processing, card processing, foreign exchange conversion execution, fund holding, clearing, and settlement services are executed directly by our regulated third-party payment processing and banking partners.
+
+## 2. ELIGIBILITY AND ACCOUNT REGISTRATION
+
+To access or use our Services, you must:
+
+1. Be at least eighteen (18) years of age (or the legal age of majority in your jurisdiction);
+2. Have full legal authority and capacity to enter into a binding agreement;
+3. Complete our registration and Know Your Customer (KYC) / Know Your Business (KYB) requirements, providing accurate and truthful information as requested;
+4. Not be subject to international economic sanctions or listed on restricted parties lists maintained by Canada (OSFI), the United States (OFAC), or other relevant authorities.
+
+You are responsible for maintaining the security and confidentiality of your account credentials.
+
+## 3. PAYMENT & FOREIGN EXCHANGE FACILITATION
+
+1. **Instruction Transmission:** When you initiate a transfer or exchange request on our platform, you authorize Miracle Pace Inc. to securely transmit your payment instructions to our payment processing partners.
+2. **Rates and Fees Structure:**
+  * **Buyer/Payer Foreign Exchange Fee:** For transactions requiring foreign currency conversion, a **1.00%** foreign exchange markup/fee over the prevailing live market exchange rate applies to the buyer or payer.
+  * **Seller/Merchant Processing Fees:** Sellers or merchants receiving payments are responsible for standard merchant payment processing fees as configured during merchant onboarding.
+  * **Full Transparency:** All foreign exchange rates, conversion calculations, and applicable fees will be explicitly displayed to you prior to the final confirmation of any transaction.
+3. **Finality of Transactions:** Once a payment instruction is confirmed and submitted for execution, it is final and irreversible. Miracle Pace Inc. shall not be liable for transaction failures, delays, or losses resulting from incorrect user inputs (e.g., wrong account numbers), exchange rate fluctuations, or third-party banking delays.
+4. **Partner Terms:** By using our Services, you acknowledge and agree that your payment processing activities are also governed by the applicable legal terms and agreements of our banking and payment processing partners.
+
+## 4. PROHIBITED ACTIVITIES
+
+You agree not to use the Services for any unlawful or unauthorized purposes, including but not limited to:
+
+* Money laundering, terrorist financing, or sanctions evasion;
+* Fraudulent activities or unauthorized credit card usage;
+* Facilitating illegal gambling, unlicensed pharmaceuticals, or prohibited goods;
+* Attempting to breach, reverse engineer, or compromise the security of our platform, APIs, or infrastructure.
+
+We reserve the right to immediately suspend or terminate accounts suspected of violating this section.
+
+## 5. INTELLECTUAL PROPERTY & PRIVACY
+
+1. **Intellectual Property:** All rights, titles, and interests in and to our website, branding, APIs, software, and proprietary technology belong exclusively to Miracle Pace Inc. or its licensors. You are granted a limited, non-exclusive, non-transferable license to use the Services solely as intended.
+2. **Privacy:** Your use of our Services is also governed by our Privacy Policy, which details how we collect, use, and safeguard your personal and financial data.
+
+## 6. DISCLAIMERS & LIMITATION OF LIABILITY
+
+1. **"AS IS" Service:** The Services are provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied.
+2. **Third-Party Operations:** Miracle Pace Inc. disclaims all liability for disruptions, outages, delays, or errors caused by third-party infrastructure, including payment processors, banking networks, or telecommunication providers.
+3. **Liability Cap:** To the maximum extent permitted by applicable Canadian law, Miracle Pace Inc. shall not be liable for any indirect, incidental, consequential, or punitive damages. Our aggregate liability for any direct claims shall not exceed the fees collected by Miracle Pace Inc. from you in the three (3) months preceding the event giving rise to liability.
+
+## 7. REGULATORY COMPLIANCE
+
+Miracle Pace Inc. complies with applicable Canadian laws and regulatory frameworks, including the *Retail Payment Activities Act* (RPAA) supervised by the Bank of Canada, as well as applicable anti-money laundering (AML) and anti-terrorist financing standards.
+
+## 8. GOVERNING LAW & JURISDICTION
+
+These Terms shall be governed by and construed in accordance with the laws of the **Province of Ontario** and the federal laws of Canada applicable therein. Any disputes arising out of or in connection with these Terms shall be subject to the exclusive jurisdiction of the courts located in Toronto, Ontario, Canada.
+
+## 9. AMENDMENTS & CONTACT
+
+We reserve the right to update these Terms at any time. Updated versions will be published on our website with a revised "Last Updated" date.
+
+**Customer Support & Legal Inquiries:**\
+ If you have any questions or require assistance regarding these Terms, you may reach out to us by submitting your request via the **Contact Us** form on our website or by emailing us directly:\
+ **Email:** [miraclepaceinc@outlook.com](mailto:miraclepaceinc@outlook.com) / [support@miraclepace.com](mailto:support@miraclepace.com)\
+ **Website:** [https://miraclepace.com/](https://miraclepace.com/)
+
+© Miracle Pace Inc. All rights reserved.

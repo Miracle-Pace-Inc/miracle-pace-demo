@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+
+# Local configuration and development artifacts
+.env
+.env.*
+*.local
+*.pem
+*.key
+.npmrc
+*.log
+coverage/
+.idea/
+.vscode/

@@ -1,0 +1,54 @@
+**Last Updated:** October 2026
+
+## 1. INTRODUCTION & SCOPE
+
+Miracle Pace Inc. (“Company”, “we”, “us”, or “our”) is committed to protecting the privacy and confidentiality of personal and financial information. This Privacy Policy explains how we collect, use, disclose, and safeguard your personal data when you access or use our website, APIs, web applications, and services (collectively, the “Services”).
+
+We comply with applicable Canadian privacy laws, including the *Personal Information Protection and Electronic Documents Act* (PIPEDA) and relevant provincial privacy legislation.
+
+## 2. INFORMATION WE COLLECT
+
+To provide our financial and payment facilitation services and to satisfy statutory Know Your Customer (KYC), Know Your Business (KYB), Anti-Money Laundering (AML), and Counter-Terrorist Financing (CTF) requirements, we may collect the following categories of information:
+
+* **Identity & Contact Data:** Full legal name, residential address, email address, phone number, date of birth, government-issued identification numbers, and copy of identity documents.
+* **Business & Corporate Data:** Company name, registration details, articles of incorporation, beneficial ownership information (UBOs), and legal representative details for business clients.
+* **Financial & Transactional Data:** Bank account details, transaction histories, payment source/destination information, transfer instructions, and foreign exchange records.
+* **Technical & Usage Data:** IP address, device identifiers, browser type, operating system, log data, and interaction history with our web portal and APIs.
+
+## 3. HOW WE USE YOUR INFORMATION
+
+We use your information strictly for legitimate operational, financial, and regulatory purposes, including:
+
+1. Facilitating foreign exchange requests, payment processing, and transaction settlements;
+2. Verifying your identity and conducting mandated KYC/KYB background checks;
+3. Detecting, preventing, and mitigating fraud, money laundering, and financial crimes;
+4. Complying with statutory regulatory reporting duties under FINTRAC and the Bank of Canada (Retail Payment Activities Act - RPAA);
+5. Communicating critical service updates, security alerts, and administrative notifications.
+
+## 4. DATA SHARING & THIRD-PARTY PARTNERS
+
+Miracle Pace Inc. does not sell, rent, or trade your personal data. We disclose your information only to authorized third parties strictly necessary to deliver our Services and meet regulatory requirements:
+
+* **Banking & Processing Partners:** Personal and transactional details are transmitted securely to our regulated third-party payment processing partners, Schedule I/II Canadian banks, and licensed payment infrastructure providers solely to process, clear, and settle authorized transactions.
+* **Identity Verification Providers:** Secure transmission to specialized AML/KYC vendor platforms to verify identity and sanction list compliance.
+* **Regulatory & Legal Authorities:** Mandatory reporting to FINTRAC, law enforcement agencies, or Canadian courts when required by law or judicial process.
+
+## 5. DATA RETENTION & SECURITY
+
+1. **Data Retention:** In compliance with Canadian AML legislation, financial transactional records and customer verification records are retained for a minimum of **five (5) years** following account closure or transaction completion.
+2. **Security Safeguards:** We implement administrative, technical, and physical safeguards—including end-to-end data encryption, access controls, and secure server environments—to protect your personal information against unauthorized access, loss, or misuse.
+
+## 6. YOUR PRIVACY RIGHTS
+
+Under Canadian privacy legislation, you have the right to request access to the personal data we hold about you, request corrections to inaccurate or incomplete information, or withdraw your consent to certain processing activities (subject to statutory record-retention requirements under AML laws).
+
+## 7. CONTACT OUR PRIVACY OFFICER
+
+If you have questions, concerns, or requests regarding this Privacy Policy or our data handling practices, please contact our Privacy Compliance Officer at:
+
+**Miracle Pace Inc.**\
+ **Attn:** Privacy Compliance Officer\
+ **Email:** [miraclepaceinc@outlook.com](mailto:miraclepaceinc@outlook.com) / [support@miraclepace.com](mailto:support@miraclepace.com)\
+ **Website:** [https://miraclepace.com/](https://miraclepace.com/)
+
+© Miracle Pace Inc. All rights reserved.

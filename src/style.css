@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './ui/styles/globals.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --mp-brand: #2f2cd8;
+  --mp-brand-dark: #2724b0;
+  --mp-brand-darker: #2522b0;
+  --mp-brand-footer: #2a27c2;
+  --mp-brand-overlay: rgba(47, 44, 216, 0.95);
+  --mp-success: #00c52c;
+  --mp-success-alt: #00b427;
+  --mp-success-dark: #00a526;
+  --mp-success-darker: #00a825;
+  --mp-danger: #e82753;
+  --mp-danger-dark: #c91f45;
+  --mp-text-heading: #121158;
+  --mp-text-body: #515184;
+  --mp-text-muted: #aeaed5;
+  --mp-text-ink: #1d1d1f;
+  --mp-border: #d6d5fa;
+  --mp-border-light: #dee2e6;
+  --mp-bg-muted: #f8f9fa;
+  --mp-bg-muted-hover: #f1f1f1;
+  --mp-bg-panel: #e9ecef;
+  --mp-toggle-track: #ccc;
+  --mp-toggle-knob: #eee;
+  --mp-status-success: #22c55e;
+  --mp-status-warning: #eab308;
+  --mp-status-muted: #6b7280;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  @apply m-0;
+  font-family:
+    'Rubik',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Roboto',
+    'Oxygen',
+    'Ubuntu',
+    'Cantarell',
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family:
+    source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@font-face {
+  font-family: Rubik;
+  src: url('@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2')
+    format('woff2');
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}

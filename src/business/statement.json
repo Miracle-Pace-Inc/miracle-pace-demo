@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "statementId": "SYN-CAD-1042",
+  "account": "DEMO-CAD-CLEARING",
+  "currency": "CAD",
+  "openingMinor": 0,
+  "closingMinor": 1850,
+  "entries": [
+    {
+      "entryId": "SYN-1042-01",
+      "tradeId": "MP-1042",
+      "operationKey": "trade:MP-1042:payment:poster-charge",
+      "type": "FUNDING",
+      "amountMinor": 136350
+    },
+    {
+      "entryId": "SYN-1042-02",
+      "tradeId": "MP-1042",
+      "operationKey": "trade:MP-1042:payment:buyer-payout",
+      "type": "PAYOUT",
+      "amountMinor": 134500
+    }
+  ]
+}

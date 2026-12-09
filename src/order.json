@@ -1,0 +1,133 @@
+{
+  "id": "MP-1042",
+  "pair": "USD / CAD",
+  "rate": "1.3500",
+  "posterRate": "1.3635",
+  "spreadBps": 100,
+  "spreadCadMinor": 1350,
+  "processingUsdMinor": 0,
+  "poster": {
+    "payCurrency": "CAD",
+    "payMinor": 136350,
+    "receiveCurrency": "USD",
+    "receiveMinor": 100000
+  },
+  "accepter": {
+    "payCurrency": "USD",
+    "payMinor": 100000,
+    "receiveCurrency": "CAD",
+    "receiveMinor": 135000
+  },
+  "journals": [
+    {
+      "kind": "FUNDING_BUYER",
+      "lines": [
+        {
+          "account": "CASH_CONTROL",
+          "currency": "USD",
+          "side": "DEBIT",
+          "amount": 100000
+        },
+        {
+          "account": "ORDER_FUNDING",
+          "currency": "USD",
+          "side": "CREDIT",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "kind": "FUNDING_POSTER",
+      "lines": [
+        {
+          "account": "CASH_CONTROL",
+          "currency": "CAD",
+          "side": "DEBIT",
+          "amount": 136350
+        },
+        {
+          "account": "ORDER_FUNDING",
+          "currency": "CAD",
+          "side": "CREDIT",
+          "amount": 136350
+        }
+      ]
+    },
+    {
+      "kind": "CLEARING",
+      "lines": [
+        {
+          "account": "ORDER_FUNDING",
+          "currency": "USD",
+          "side": "DEBIT",
+          "amount": 100000
+        },
+        {
+          "account": "ORDER_PAYABLE",
+          "currency": "USD",
+          "side": "CREDIT",
+          "amount": 100000
+        },
+        {
+          "account": "ORDER_FUNDING",
+          "currency": "CAD",
+          "side": "DEBIT",
+          "amount": 136350
+        },
+        {
+          "account": "ORDER_PAYABLE",
+          "currency": "CAD",
+          "side": "CREDIT",
+          "amount": 135000
+        },
+        {
+          "account": "FEE_PENDING",
+          "currency": "CAD",
+          "side": "CREDIT",
+          "amount": 1350
+        }
+      ]
+    },
+    {
+      "kind": "SETTLEMENT",
+      "lines": [
+        {
+          "account": "ORDER_PAYABLE",
+          "currency": "CAD",
+          "side": "DEBIT",
+          "amount": 135000
+        },
+        {
+          "account": "CASH_CONTROL",
+          "currency": "CAD",
+          "side": "CREDIT",
+          "amount": 135000
+        },
+        {
+          "account": "ORDER_PAYABLE",
+          "currency": "USD",
+          "side": "DEBIT",
+          "amount": 100000
+        },
+        {
+          "account": "CASH_CONTROL",
+          "currency": "USD",
+          "side": "CREDIT",
+          "amount": 100000
+        },
+        {
+          "account": "FEE_PENDING",
+          "currency": "CAD",
+          "side": "DEBIT",
+          "amount": 1350
+        },
+        {
+          "account": "FEE_REVENUE",
+          "currency": "CAD",
+          "side": "CREDIT",
+          "amount": 1350
+        }
+      ]
+    }
+  ]
+}
