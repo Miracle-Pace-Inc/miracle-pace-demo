@@ -1,24 +1,9 @@
 import { order } from '../snapshot'
 import statement from './statement.json'
+import { movements } from './payments'
 export { statement }
 
 // The statement declares its own amounts. The order supplies the expected cash movements.
-const movements = [
-  {
-    operationKey: 'trade:' + order.id + ':payment:poster-charge',
-    type: 'FUNDING',
-    currency: order.poster.payCurrency,
-    amount: order.poster.payMinor,
-    journal: 'FUNDING_POSTER',
-  },
-  {
-    operationKey: 'trade:' + order.id + ':payment:buyer-payout',
-    type: 'PAYOUT',
-    currency: order.accepter.receiveCurrency,
-    amount: order.accepter.receiveMinor,
-    journal: 'SETTLEMENT',
-  },
-]
 export const statementRows = statement.entries.map((entry) => {
   const movement = movements.find(
     (m) =>

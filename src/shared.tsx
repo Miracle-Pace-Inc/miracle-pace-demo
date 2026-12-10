@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Menu } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { Menu, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
   type Page,
@@ -30,6 +31,15 @@ export function LanguageSelect() {
 export function Header() {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [open])
   const links: { to: Page; label: string }[] = [
     { to: 'home', label: t('home.label') },
     { to: 'experience', label: tr('Product experience', '产品体验') },
@@ -46,7 +56,7 @@ export function Header() {
         aria-current={active === to ? 'page' : undefined}
         className={
           mobile
-            ? 'rounded py-2'
+            ? 'block py-3 text-(--mp-text-body) hover:text-(--mp-brand) aria-[current=page]:font-semibold aria-[current=page]:text-(--mp-brand)'
             : active === to
               ? 'text-white'
               : 'text-white/80 hover:text-white'
@@ -57,8 +67,11 @@ export function Header() {
     ))
   }
   return (
-    <header className="fixed top-0 left-0 z-9 flex h-14 w-full items-center gap-8 bg-(--mp-brand) px-4 font-medium text-white shadow md:h-20 md:px-9">
-      <a href={href('home')} className="shrink-0 text-2xl font-bold">
+    <header className="fixed top-0 left-0 z-9 flex h-10 w-full items-center gap-8 bg-(--mp-brand) px-4 font-medium text-white shadow md:h-20 md:px-9">
+      <a
+        href={href('home')}
+        className="ml-5 shrink-0 text-2xl font-bold md:ml-0"
+      >
         Miracle Pace
       </a>
       <nav
@@ -70,25 +83,42 @@ export function Header() {
       <div className="ml-auto hidden md:block">
         <LanguageSelect />
       </div>
-      <button
-        aria-expanded={open}
-        aria-controls="mobile-navigation"
-        aria-label={t('menu.label')}
-        onClick={() => setOpen(!open)}
-        className="ml-auto p-2 md:hidden"
-      >
-        <Menu />
-      </button>
-      {open && (
-        <nav
-          id="mobile-navigation"
-          aria-label={tr('Main navigation', '主导航')}
-          className="absolute top-full right-0 grid w-64 gap-1 rounded-b bg-white p-4 text-(--mp-text-body) shadow-md md:hidden"
-        >
-          {navigation(true)}
-          <LanguageSelect />
-        </nav>
-      )}
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Trigger asChild>
+          <button
+            aria-label={t('menu.label')}
+            className="ml-auto p-2 md:hidden"
+          >
+            <Menu className="size-6" />
+          </button>
+        </Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:fade-in-0" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            className="fixed inset-y-0 right-0 z-50 flex w-64 max-w-full flex-col gap-4 overflow-y-auto border-l bg-white text-foreground shadow-lg motion-safe:data-[state=open]:animate-in motion-safe:data-[state=open]:slide-in-from-right motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:slide-out-to-right"
+          >
+            <Dialog.Title className="p-4 font-semibold">
+              {t('menu.label')}
+            </Dialog.Title>
+            <Dialog.Close
+              aria-label={t('close.label')}
+              className="absolute top-4 right-4 rounded-xs opacity-70 hover:opacity-100 focus-visible:ring-2"
+            >
+              <X className="size-4" />
+            </Dialog.Close>
+            <nav
+              aria-label={tr('Main navigation', '主导航')}
+              className="flex flex-col px-4"
+            >
+              {navigation(true)}
+              <div className="mt-4 border-t pt-4">
+                <LanguageSelect />
+              </div>
+            </nav>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
     </header>
   )
 }

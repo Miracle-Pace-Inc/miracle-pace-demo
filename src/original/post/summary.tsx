@@ -11,6 +11,7 @@ interface BuySellSummaryProps {
   sellAmount: string
   exchangeRate: string
   fee: string
+  spreadAmount: string
   chargedPayoutFee?: string
   deductedFees?: string
   total: string
@@ -50,6 +51,7 @@ export function BuySellSummary({
   sellAmount,
   exchangeRate,
   fee,
+  spreadAmount,
   chargedPayoutFee,
   deductedFees,
   total,
@@ -153,11 +155,11 @@ export function BuySellSummary({
           <div className="mt-4 border-t border-dashed border-(--mp-border) pt-3">
             <ReceiptRow
               label={t('receipt.subtotal.label')}
-              value={
-                sellAmount
-                  ? `${formatDecimal(sellAmount)} ${formState.sellCurrency}`
-                  : '-'
-              }
+              value={`${formatDecimal(formState.sellAmount)} ${formState.sellCurrency}`}
+            />
+            <ReceiptRow
+              label={t('receipt.spread.label')}
+              value={`${spreadAmount} ${formState.sellCurrency}`}
             />
             <ReceiptRow
               label={t('pricing.stripe.fee')}

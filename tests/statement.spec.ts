@@ -2,6 +2,87 @@ import { test, expect } from '@playwright/test'
 import { readFile, readdir } from 'node:fs/promises'
 import statement from '../src/business/statement.json' with { type: 'json' }
 
+test('bookmark to the quote traces both parties and all four channel operations to the statement', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto(
+    './business-admin?section=trade&tradeId=1042&lang=zh_CN#quote',
+  )
+  const quote = page.locator('#quote')
+  await expect(quote.getByRole('row').nth(1).getByRole('cell')).toHaveText([
+    '挂单方',
+    '1,363.50 CAD',
+    '1,000.00 USD',
+    '1.3635',
+  ])
+  await expect(quote.getByRole('row').nth(2).getByRole('cell')).toHaveText([
+    '接单方',
+    '1,000.00 USD',
+    '1,350.00 CAD',
+    '1.3500',
+  ])
+  await quote.getByRole('link', { name: '双方资金流' }).click()
+  const flows = page.locator('#funds-flows tbody tr')
+  await expect(flows).toHaveCount(4)
+  const checks = [
+    ['挂单方', '入金', '1,363.50 CAD', 'poster-charge', 'FUNDING_POSTER'],
+    ['接单方', '入金', '1,000.00 USD', 'buyer-charge', 'FUNDING_BUYER'],
+    ['挂单方', '付款给客户', '1,000.00 USD', 'poster-payout', 'SETTLEMENT'],
+    ['接单方', '付款给客户', '1,350.00 CAD', 'buyer-payout', 'SETTLEMENT'],
+  ]
+  for (const [i, [party, type, amount, leg, journal]] of checks.entries()) {
+    const flow = flows.nth(i)
+    await expect(flow.getByRole('cell')).toHaveText([
+      party,
+      type,
+      amount,
+      '查看通道操作',
+    ])
+    await flow.getByRole('link').click()
+    const key = 'trade:MP-1042:payment:' + leg
+    const operation = page.locator('#operations [id="' + key + '"]')
+    await expect(operation).toBeFocused()
+    await expect(operation).toContainText(amount)
+    if (leg === 'buyer-payout') {
+      await expect(operation).toContainText('1,345.00 CAD')
+      if (isMobile) {
+        const panel = page.locator('#operations')
+        await panel.scrollIntoViewIfNeeded()
+        await panel.evaluate((el) => el.scrollIntoView({ block: 'start' }))
+        await expect(panel.locator('article').first()).toHaveAttribute(
+          'id',
+          key,
+        )
+        await expect(
+          operation.getByRole('link', { name: '复核差额 · -5.00 CAD' }),
+        ).toBeInViewport({ ratio: 1 })
+        expect(
+          await panel.evaluate((el) => el.scrollWidth <= el.clientWidth),
+        ).toBe(true)
+      }
+      await operation
+        .getByRole('link', { name: '复核差额 · -5.00 CAD' })
+        .click()
+      await page.getByRole('link', { name: '查看通道操作' }).click()
+      await expect(operation).toBeFocused()
+    }
+    await operation.getByRole('link', { name: '查看凭证' }).click()
+    const target = page.locator('#journal-' + journal)
+    await expect(page).toHaveURL(new RegExp('#journal-' + journal + '$'))
+    await expect(target).toHaveAttribute('open', '')
+    await expect(target).toBeInViewport()
+  }
+  await page.getByRole('link', { name: '返回填写复核结论' }).click()
+  await page
+    .getByRole('textbox', { name: '复核说明' })
+    .fill('已核对接单方付款与凭证，差额待确认。')
+  await page.getByRole('button', { name: '保存复核结论' }).click()
+  await page.reload()
+  await expect(page.getByRole('status')).toContainText('已复核')
+  await expect(page.locator('blockquote')).toContainText('差额待确认')
+})
+
 test('trace the statement shortfall to its payout and journal and save the review entirely in the tab', async ({
   page,
   context,

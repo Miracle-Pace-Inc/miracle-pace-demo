@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { language, page, tr } from './navigation'
 import './i18n'
 import { Home, Market } from './market'
+import { useOrderCompleted } from './order-session'
 import { Quote } from './quote'
 import { Footer, Header } from './shared'
 import Background from './original/background'
@@ -34,15 +35,16 @@ document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
 document.title = titles[page] + ' · Miracle Pace'
 
 function SiteContent() {
+  const completed = useOrderCompleted()
   switch (page) {
     case 'home':
       return <Home />
     case 'offers':
-      return <Home showOrders />
+      return <Home showOrders completed={completed} />
     case 'market':
-      return <Market />
+      return completed ? <Home showOrders completed /> : <Market />
     case 'quote':
-      return <Quote />
+      return completed ? <Home showOrders completed /> : <Quote />
     default:
       return <PublicPage />
   }

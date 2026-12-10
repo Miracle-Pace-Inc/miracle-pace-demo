@@ -45,7 +45,16 @@ export default function Settlement() {
       ? differences.find((row) => row.entry.entryId === params.get('entryId'))
       : undefined
   useEffect(() => {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    function followFragment() {
+      const target = document.getElementById(location.hash.slice(1))
+      if (target instanceof HTMLDetailsElement) target.open = true
+      target?.scrollIntoView()
+      if (target?.hasAttribute('tabindex'))
+        target.focus({ preventScroll: true })
+    }
+    followFragment()
+    window.addEventListener('hashchange', followFragment)
+    return () => window.removeEventListener('hashchange', followFragment)
   }, [])
   const navSection =
     section === 'statement-entry'
@@ -151,7 +160,12 @@ export default function Settlement() {
                     'Statement amounts are shown in currency units. Journal lines are shown in cents.',
                     '账单金额以元显示，原始凭证分录以分显示。',
                   )
-                : t('business.moneyNotice')}
+                : section === 'trade'
+                  ? tr(
+                      'Quotes and payments are shown in currency units. Accounting evidence and journal lines are in cents.',
+                      '报价、双方收付和通道金额以元显示，会计核查和凭证分录以分显示。',
+                    )
+                  : t('business.moneyNotice')}
             </p>
           )}
           {content()}

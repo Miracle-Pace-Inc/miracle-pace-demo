@@ -13,9 +13,17 @@ Miracle Pace Inc. 的中英文网站提供美元与加元换汇产品介绍、�
 | Contact Us / 联系我们 | `contactus.html` |
 | Terms and privacy / 条款与隐私 | `terms-of-use.html`, `privacy-policy.html` |
 
+The original links `home`, `buysell`, `contactus`, `privacy-policy`, `terms-of-use` and `business-admin` resolve from static directory indexes under the site root. Bookmarked queries and anchors are carried forward. For example, `business-admin?section=trade&tradeId=1042&lang=zh_CN#quote` opens the archived order quote.
+
+旧站的上述六个入口通过站点下的静态目录首页跳转，并保留查询条件和页内定位。例如，`business-admin?section=trade&tradeId=1042&lang=zh_CN#quote` 可直接打开 MP-1042 的中文报价。沿双方资金流可查看四笔通道操作，再从接单方加元付款进入账单差额、凭证和复核结论。
+
 The language selector preserves the current page. Policy pages present the original English documents dated October 2026. Contact links open the visitor’s email application.
 
 切换语言会保留当前页面。政策页展示标注为 2026 年 10 月的英文原文。联系页可打开访客的邮件应用，也可复制邮箱地址。
+
+Confirming the accepter’s quote marks MP-1042 as completed for the current tab. The market then shows the receipt. **Restart walkthrough** reopens the offer and keeps any statement review notes.
+
+在接单方报价页确认后，当前标签页会记住 MP-1042 已成交，返回市场可查看成交回执。点击「重新体验」可再次查看挂单，已填写的账单复核结论仍可查阅。
 
 ## Local development / 本地开发
 

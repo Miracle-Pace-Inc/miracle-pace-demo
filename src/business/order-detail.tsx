@@ -6,6 +6,7 @@ import { order } from '../snapshot'
 import { DataTable, Details, Panel } from '../original/admin/ui'
 import { Button } from '../ui/components/button'
 import { accountTotals, controls, findings } from './ledger'
+import { OrderEvidence } from './order-evidence'
 
 export function OrderDetail({ difference }: { difference?: StatementRow }) {
   const { t } = useTranslation()
@@ -24,6 +25,15 @@ export function OrderDetail({ difference }: { difference?: StatementRow }) {
             }}
           />
           <div className="mt-5 flex flex-wrap gap-3">
+            <Button variant="outline" asChild>
+              <a href="#quote">{t('business.quotes')}</a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="#funds-flows">{t('business.fundsFlows')}</a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href="#operations">{t('business.providerOperations')}</a>
+            </Button>
             <Button variant="outline" asChild>
               <a href="#accounting">{t('business.mockAccounting')}</a>
             </Button>
@@ -115,6 +125,7 @@ export function OrderDetail({ difference }: { difference?: StatementRow }) {
           </div>
         </Panel>
       </div>
+      <OrderEvidence />
     </>
   )
 }

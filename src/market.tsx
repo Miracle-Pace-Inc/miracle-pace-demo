@@ -1,12 +1,14 @@
 import { useTranslation } from 'react-i18next'
 import { href, tr } from './navigation'
 import { order, post, pricing, posterForm } from './snapshot'
+import { setOrderCompleted } from './order-session'
+import { Button } from './ui/components/button'
 import { PageTitle } from './original/page-title'
 import { PricingReceipt } from './original/pricing-receipt'
 import { PostedOrderFields } from './original/post/form-fields'
 import { BuySellSummary } from './original/post/summary'
 import { PostRow } from './original/post-row'
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useState } from 'react'
 const ForexChart = lazy(() =>
   import('./original/forex/chart').then(({ ForexChart }) => ({
     default: ForexChart,
@@ -44,6 +46,7 @@ export function Market() {
                 sellAmount={total}
                 exchangeRate={order.posterRate}
                 fee="0.00"
+                spreadAmount={(order.spreadCadMinor / 100).toFixed(2)}
                 total={total}
                 selectedCardLabel={tr('Payment card', '付款卡')}
                 selectedAccountLabel={tr('USD account', '美元账户')}
@@ -78,6 +81,51 @@ export function Market() {
     </>
   )
 }
+function CompletedReceipt() {
+  const { t } = useTranslation()
+  const [error, setError] = useState(false)
+  function restart() {
+    if (setOrderCompleted(false)) location.replace(href('market'))
+    else setError(true)
+  }
+  return (
+    <Card className="mx-auto mb-6 max-w-5xl">
+      <CardContent className="flex flex-wrap items-center justify-between gap-4 p-5">
+        <div>
+          <h1 className="font-semibold text-(--mp-text-heading)">
+            {order.id} · {t('purchase.success.label')}
+          </h1>
+          <p className="mt-1 text-sm text-(--mp-text-body)">
+            {tr('The accepter paid', '接单方已支付')}{' '}
+            {(order.accepter.payMinor / 100).toFixed(2)}{' '}
+            {order.accepter.payCurrency}
+            {' · '}
+            {tr('Received', '已收到')}{' '}
+            {(order.accepter.receiveMinor / 100).toFixed(2)}{' '}
+            {order.accepter.receiveCurrency}
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild>
+            <a href={href('settlement')}>{t('demo.settlement')}</a>
+          </Button>
+          <Button variant="outline" onClick={restart}>
+            {t('order.restart')}
+          </Button>
+        </div>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {tr(
+              'Could not restart in this tab. Please try again.',
+              '当前标签页无法重新开始，请重试。',
+            )}
+          </p>
+        )}
+      </CardContent>
+    </Card>
+  )
+}
+
 export function Home({
   showOrders = false,
   completed = false,
@@ -87,17 +135,21 @@ export function Home({
 }) {
   const { t } = useTranslation()
   return (
-    <div className="mt-24 mb-20">
+    <div className={showOrders ? 'mt-24 mb-20' : 'mt-10 mb-20 md:mt-24'}>
       <div className="container mx-auto px-4">
         {showOrders ? (
-          <h1 className="sr-only">{t('home.label')}</h1>
+          completed ? (
+            <CompletedReceipt />
+          ) : (
+            <h1 className="sr-only">{t('home.label')}</h1>
+          )
         ) : (
-          <header className="mx-auto mb-6 flex max-w-5xl flex-wrap items-end justify-between gap-4 rounded-lg bg-(--mp-brand) py-2 text-white">
+          <header className="mx-auto flex min-h-14 max-w-5xl items-center justify-between gap-2 bg-(--mp-brand) text-white md:mb-6 md:flex-wrap md:items-end md:gap-4 md:rounded-lg md:py-2">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">
+              <h1 className="text-lg font-bold leading-tight tracking-tight md:text-3xl">
                 {tr('USD and CAD exchange', '美元与加元换汇')}
               </h1>
-              <p className="mt-2 text-white/90">
+              <p className="sr-only md:not-sr-only md:mt-2 md:text-white/90">
                 {tr(
                   'Explore how Miracle Pace brings a currency exchange from quote to settlement.',
                   '了解 Miracle Pace 如何从双方报价完成换汇与结算。',
@@ -105,7 +157,7 @@ export function Home({
               </p>
             </div>
             <a
-              className="rounded-md bg-white px-4 py-2 font-semibold text-(--mp-brand) shadow-sm hover:bg-slate-100"
+              className="shrink-0 rounded-md bg-white px-3 py-1.5 text-sm font-semibold text-(--mp-brand) shadow-sm hover:bg-slate-100 md:px-4 md:py-2 md:text-base"
               href={href('market')}
             >
               {tr('Explore the exchange', '查看换汇流程')}
@@ -131,7 +183,9 @@ export function Home({
                     <TableBody>
                       {completed ? (
                         <TableRow>
-                          <TableCell>{t('no.available.posts.label')}</TableCell>
+                          <TableCell>
+                            {tr('No open offers.', '暂无待接挂单。')}
+                          </TableCell>
                         </TableRow>
                       ) : (
                         <PostRow post={post} onAction={viewOffer} />

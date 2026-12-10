@@ -12,23 +12,27 @@ const files = {
 export type Page = keyof typeof files
 export type Language = 'en' | 'zh'
 const params = new URLSearchParams(location.search)
-export const language: Language = params.get('lang') === 'zh' ? 'zh' : 'en'
+export const language: Language = /^zh(?:[-_]CN)?$/i.test(
+  params.get('lang') ?? '',
+)
+  ? 'zh'
+  : 'en'
 const file = location.pathname.split('/').pop()
 const entry =
-  (Object.keys(files) as Page[]).find((key) => files[key] === file) ?? 'home'
+  (Object.keys(files) as Page[]).find(
+    (key) => files[key] === file || files[key] === file + '.html',
+  ) ?? 'home'
 export const page: Page =
   entry === 'market' && params.get('view') === 'offers'
     ? 'offers'
     : entry === 'home' && params.get('view') === 'market'
       ? 'market'
       : entry
-export const accepted = page === 'quote' && params.get('accepted') === '1'
 export const tr = (en: string, zh: string) => (language === 'zh' ? zh : en)
-export function href(target: Page, confirmed = false, lang = language) {
+export function href(target: Page) {
   const query = new URLSearchParams()
-  if (lang === 'zh') query.set('lang', 'zh')
+  if (language === 'zh') query.set('lang', 'zh')
   if (target === 'offers') query.set('view', 'offers')
-  if (target === 'quote' && confirmed) query.set('accepted', '1')
   return './' + files[target] + (query.size ? '?' + query.toString() : '')
 }
 

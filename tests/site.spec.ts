@@ -1,6 +1,66 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
+test('old links keep their destination, query and fragment after refresh', async ({
+  page,
+}) => {
+  for (const [route, file, heading] of [
+    ['home', 'index.html', '美元与加元换汇'],
+    ['buysell', 'market.html', '交易市场'],
+    ['contactus', 'contactus.html', '联系我们'],
+    ['privacy-policy', 'privacy-policy.html', 'Privacy Policy'],
+    ['terms-of-use', 'terms-of-use.html', 'Terms of Service'],
+    ['business-admin', 'settlement.html', '概览'],
+  ]) {
+    await page.goto('./' + route + '?lang=zh_CN&source=bookmark#content')
+    await expect(
+      page.getByRole('heading', { name: heading, exact: true }),
+    ).toHaveCount(1)
+    const url = new URL(page.url())
+    expect(url.pathname.split('/').pop()).toBe(file)
+    expect(url.searchParams.get('source')).toBe('bookmark')
+    expect(url.hash).toBe('#content')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
+    await expect(
+      page.getByRole('heading', { name: heading, exact: true }),
+    ).toHaveCount(1)
+  }
+})
+
+test('mobile drawer restores focus, dismisses on the backdrop and follows navigation', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('./home/?lang=zh')
+  const trigger = page.getByRole('button', { name: '菜单' })
+  if (!isMobile) {
+    await expect(trigger).toHaveCount(0)
+    await expect(
+      page.getByRole('link', { name: '产品体验', exact: true }),
+    ).toBeVisible()
+    return
+  }
+  await trigger.click()
+  const drawer = page.getByRole('dialog', { name: '菜单' })
+  await expect(drawer).toBeVisible()
+  await expect(drawer.getByRole('link', { name: '首页' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await page.keyboard.press('Escape')
+  await expect(drawer).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+  await trigger.click()
+  await expect(drawer).toBeVisible()
+  await page.touchscreen.tap(10, 360)
+  await expect(drawer).toHaveCount(0)
+  await trigger.click()
+  await drawer.getByRole('link', { name: '产品体验' }).click()
+  await expect(page.getByRole('heading', { name: '产品体验' })).toBeVisible()
+  await expect(drawer).toHaveCount(0)
+})
+
 for (const [lang, home, experience, contact, privacy, terms] of [
   [
     'en',
@@ -41,8 +101,7 @@ for (const [lang, home, experience, contact, privacy, terms] of [
         /Mock payments|Demo account|演示账户|模拟支付/,
       )
       if (isMobile) await page.locator('header').getByRole('button').click()
-      await page
-        .locator('header nav')
+      await (isMobile ? page.getByRole('dialog') : page.locator('header nav'))
         .getByRole('link', { name: experience })
         .click()
       await expect(
@@ -54,6 +113,9 @@ for (const [lang, home, experience, contact, privacy, terms] of [
       await expect(page.locator('main a[href*="market.html"]')).toHaveCount(1)
       await page.locator('footer').getByRole('link', { name: contact }).click()
       await expect(page.getByRole('heading', { name: contact })).toBeVisible()
+      await expect(page.locator('#email-contact')).toContainText(
+        lang === 'zh' ? '请通过电子邮件联系我们' : 'Contact us by email',
+      )
       await context.grantPermissions(['clipboard-read', 'clipboard-write'], {
         origin,
       })
@@ -97,6 +159,17 @@ for (const [lang, home, experience, contact, privacy, terms] of [
         await expect(
           article.getByRole('link', { name: 'support@miraclepace.com' }),
         ).toHaveAttribute('href', 'mailto:support@miraclepace.com')
+        if (file === 'terms-of-service') {
+          await page
+            .getByRole('complementary')
+            .getByRole('link', {
+              name:
+                lang === 'zh' ? '查看联系邮箱' : 'View contact email addresses',
+            })
+            .click()
+          await expect(page.locator('#email-contact')).toBeVisible()
+          await page.goBack()
+        }
       }
       await page
         .locator('footer select')

@@ -10,15 +10,10 @@ import {
   type StatementRow,
 } from './statement'
 import statementUrl from './statement.json?url&no-inline'
+import { currencyAmount } from './payments'
 
-const money = (minor: number) =>
-  (minor / 100).toLocaleString('en-CA', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }) +
-  ' ' +
-  statement.currency
-const reviewHref = (row: StatementRow) =>
+const money = (minor: number) => currencyAmount(minor, statement.currency)
+export const reviewHref = (row: StatementRow) =>
   businessHref('statement-entry', {
     statementId: statement.statementId,
     entryId: row.entry.entryId,
@@ -246,16 +241,21 @@ function ReviewForm({ row }: { row: StatementRow }) {
     </Panel>
   )
 }
+export function orderEvidenceHref(fragment: string, row?: StatementRow) {
+  return (
+    businessHref('trade', {
+      tradeId: order.id,
+      ...(row && {
+        statementId: statement.statementId,
+        entryId: row.entry.entryId,
+      }),
+    }) +
+    '#' +
+    fragment
+  )
+}
 export function StatementEntry({ row }: { row: StatementRow }) {
   const { entry, movement, difference } = row
-  const journalHref =
-    businessHref('trade', {
-      tradeId: entry.tradeId,
-      statementId: statement.statementId,
-      entryId: entry.entryId,
-    }) +
-    '#journal-' +
-    movement.journal
   return (
     <>
       <Panel
@@ -294,8 +294,13 @@ export function StatementEntry({ row }: { row: StatementRow }) {
           />
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <a href={journalHref}>
+              <a href={orderEvidenceHref('journal-' + movement.journal, row)}>
                 {tr('View settlement journal', '查看结算凭证')}
+              </a>
+            </Button>
+            <Button variant="outline" asChild>
+              <a href={orderEvidenceHref(movement.operationKey, row)}>
+                {tr('View channel operation', '查看通道操作')}
               </a>
             </Button>
             <Button variant="outline" asChild>

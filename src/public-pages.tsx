@@ -85,6 +85,12 @@ export function Contact() {
             {tr('Contact Us', '联系我们')}
           </h1>
           <p className="mt-3 text-(--mp-text-body)">Miracle Pace Inc.</p>
+          <p id="email-contact" className="mt-2 text-sm text-(--mp-text-body)">
+            {tr(
+              'Contact us by email. Choose an address below to open your email app, or copy it into your preferred mail service.',
+              '请通过电子邮件联系我们。选择下方邮箱可打开邮件应用，也可以复制地址到常用邮箱发送。',
+            )}
+          </p>
           <div className="mt-6 divide-y border-y">
             {addresses.map((address, i) => (
               <section
@@ -153,6 +159,20 @@ export function Policy() {
             </h1>
             <MarkdownContent content={isTerms ? terms : privacy} />
           </article>
+          {isTerms && (
+            <aside className="mt-5 rounded-md border border-(--mp-border) bg-(--mp-bg-muted) p-4 text-sm">
+              {tr(
+                'For enquiries under section 9, please use email. ',
+                '关于第 9 节的联系事项，请通过电子邮件与我们联系。',
+              )}
+              <a
+                className="font-medium text-(--mp-brand) underline underline-offset-2"
+                href={href('contact')}
+              >
+                {tr('View contact email addresses', '查看联系邮箱')}
+              </a>
+            </aside>
+          )}
         </CardContent>
       </Card>
     </div>

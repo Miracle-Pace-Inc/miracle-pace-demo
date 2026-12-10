@@ -72,17 +72,19 @@ export function useDisplay() {
   }
 }
 
-export function DataTable({
+export function DataTable<R extends Row>({
   rows = [],
   columns,
   action,
   recordLink,
   highlightRow,
+  rowId,
 }: {
-  rows?: Row[]
+  rows?: R[]
   columns: readonly string[]
-  action?: (row: Row) => ReactNode
-  highlightRow?: (row: Row) => boolean
+  action?: (row: R) => ReactNode
+  highlightRow?: (row: R) => boolean
+  rowId?: (row: R) => string
   recordLink?: { field: string; href: string }
 }) {
   const { t } = useTranslation()
@@ -105,8 +107,13 @@ export function DataTable({
         <tbody>
           {rows.map((row, index) => (
             <tr
+              id={rowId?.(row)}
+              tabIndex={rowId ? -1 : undefined}
               className={
                 'border-b align-top last:border-0' +
+                (rowId
+                  ? ' focus:outline-2 focus:-outline-offset-2 focus:outline-(--mp-brand)'
+                  : '') +
                 (highlightRow?.(row) ? ' bg-amber-50 font-medium' : '')
               }
               key={`${String(row.id ?? row.key ?? 'row')}:${index}`}

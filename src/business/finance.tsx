@@ -120,7 +120,7 @@ export function Dashboard() {
               'targetCurrency',
               'embeddedSpreadAmountMinor',
             ]}
-            recordLink={orderLink}
+            recordLink={{ ...orderLink, href: orderLink.href + '#quote' }}
           />
         </div>
       </div>
